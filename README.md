@@ -85,8 +85,8 @@ provider integration.
 Runs have no expiration or deletion endpoint, so repeated requests grow memory
 usage until restart. Each application instance has independent state. Processing
 is synchronous, with no background queue, and input is limited to the seeded
-batches; there is no upload endpoint. A frontend may be added in `frontend/` during the
-frontend workshop.
+batches; there is no upload endpoint. The frontend workshop solution is in
+[`frontend/`](frontend/README.md).
 
 ## Verification
 
