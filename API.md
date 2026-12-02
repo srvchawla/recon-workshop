@@ -20,6 +20,12 @@ Accepts JSON `{"batchId":"batch-a"}`, runs reconciliation synchronously, and ret
 
 Errors use a JSON object with an `error` string. For example, an inaccessible or unknown batch returns `{"error":"Batch not found"}`; duplicate references return `{"error":"Duplicate payment references in batch"}`. Errors do not include another merchant's records or identifiers.
 
+Send `Content-Type: application/json`. An empty body or malformed JSON returns
+`400` with `{"error":"Invalid JSON request"}`. A missing, null, blank, or
+non-string `batchId` returns `400` with
+`{"error":"batchId must be a non-blank string"}`. An unsupported request media
+type returns `415` with `{"error":"Unsupported Media Type"}`.
+
 ## GET /api/reconciliation-runs/{id}
 
 Returns the completed run to its owning merchant, or `404` for an unknown or another merchant's run. A run object has the following shape (ID and abbreviated results are illustrative):
@@ -39,3 +45,8 @@ Returns the completed run to its owning merchant, or `404` for an unknown or ano
 ```
 
 Statuses are `MATCHED`, `AMOUNT_MISMATCH`, `CURRENCY_MISMATCH`, `MISSING_PROVIDER`, and `MISSING_MERCHANT`. The absent record is `null`. References match exactly and case-sensitively; currency is compared before amount. Results preserve merchant input order followed by unmatched provider input order. Amounts are signed integers in the currency's smallest unit. Runs exist only in memory and disappear on restart.
+
+Unknown and inaccessible runs both return `{"error":"Run not found"}`. There
+is no expiration, deletion, or persistence of runs; each instance stores its own
+runs. A successful POST is not idempotent: repeating it creates a distinct run
+with a new ID, even for the same batch.

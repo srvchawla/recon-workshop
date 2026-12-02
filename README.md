@@ -20,6 +20,15 @@ local Maven startup configuration overrides `JAVA_HOME`, use
 `MAVEN_SKIP_RC=true ./mvnw -version` and prefix the test and startup commands
 with `MAVEN_SKIP_RC=true` as well.
 
+If port 8080 is occupied, leave the existing process alone and start on another port:
+
+```sh
+./mvnw spring-boot:run -Dspring-boot.run.arguments=--server.port=18080
+```
+
+In that case, replace `8080` with `18080` in the requests below. Stop the server
+with Ctrl+C in its startup terminal when finished.
+
 ## Demo requests
 
 The public, workshop-only bearer tokens map to separate merchants:
@@ -73,3 +82,16 @@ for request validation, error responses, and the complete result shape.
 All records and runs are held in memory: restarting the application resets the
 seeded batches and deletes every run. There is no database or external payment
 provider integration.
+Runs have no expiration or deletion endpoint, so repeated requests grow memory
+usage until restart. Each application instance has independent state. Processing
+is synchronous, with no background queue, and input is limited to the seeded
+batches; there is no upload endpoint or frontend.
+
+## Verification
+
+The backend was checked with Java 17 using `MAVEN_SKIP_RC=true ./mvnw -B clean test`:
+8 tests passed, with no failures, errors, or skipped tests. Live requests against
+a separate server on port 18080 verified both batch lists, run creation (including
+the `Location` header, summary, and ordered statuses), identical owner retrieval,
+cross-merchant `404`, and missing-token `401`. The temporary server was stopped
+after verification. This is demo validation, not a production-readiness assessment.
