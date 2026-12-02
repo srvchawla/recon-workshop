@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Preview the Recon Studio frontend workshop solution, then build your own with GitHub Copilot.">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+    <title>Recon Studio | Workshop solution</title>
+    <link rel="stylesheet" href="showcase.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Recon Studio showcase home">recon<span>.</span> <small>STUDIO</small></a>
+      <span class="edition">FRONTEND WORKSHOP</span>
+    </header>
+    <main id="main">
+      <section class="intro" aria-labelledby="title">
+        <p class="eyebrow">THE ANSWER KEY</p>
+        <h1>From API to <em>interface.</em></h1>
+        <p class="lead">Build a reconciliation workspace that makes every difference clear.
+          Start with the solution. Then create your own with GitHub Copilot.</p>
+        <div class="actions">
+          <a class="button" href="https://github.com/srvchawla/recon-workshop/blob/workshop/frontend-solution/README.md#run-the-full-app-locally">Run the full app locally <span aria-hidden="true">&rarr;</span></a>
+          <a class="source" href="https://github.com/srvchawla/recon-workshop/tree/workshop/frontend-solution">View solution source</a>
+        </div>
+        <p class="access-note">No setup needed for this preview. Run locally for the interactive experience.</p>
+      </section>
+
+      <aside class="notice" aria-label="Preview limitations">
+        <strong>Visual preview, not a live app.</strong>
+        This page shows a screenshot of the real local solution using seeded workshop data.
+        Controls inside the image are not interactive. GitHub Pages cannot run the Java API;
+        use the local setup guide to try the full experience.
+      </aside>
+
+      <section class="preview" aria-labelledby="preview-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE FINISHED EXPERIENCE</p>
+            <h2 id="preview-title">Every record accounted for.</h2>
+          </div>
+          <span class="stack">React + TypeScript / Java 17</span>
+        </div>
+        <figure>
+          <a class="screenshot-link" href="assets/recon-dashboard.png" aria-label="Open the full-size dashboard screenshot">
+            <img src="assets/recon-dashboard.png" alt="Recon Studio dashboard after running batch-a: 5 records, 1 matched, and 4 needing attention. Expanded payment PAY-102 compares a $75.00 merchant amount with a $70.00 provider amount.">
+          </a>
+          <figcaption>Captured from the working local app. Select the image to view it full size.</figcaption>
+        </figure>
+      </section>
+
+      <section class="exercises" aria-labelledby="exercises-title">
+        <p class="eyebrow">YOUR TURN</p>
+        <h2 id="exercises-title">Four exercises. One branch. Your solution.</h2>
+        <ol class="exercise-grid">
+          <li><span class="number" aria-hidden="true">01</span><h3>Give Copilot context</h3><p>Bring the API contract, design direction, and acceptance criteria.</p></li>
+          <li><span class="number" aria-hidden="true">02</span><h3>Build the flow</h3><p>Sign in, choose a batch, run reconciliation, and explore the results.</p></li>
+          <li><span class="number" aria-hidden="true">03</span><h3>Break it safely</h3><p>Refine validation, errors, accessibility, and merchant isolation.</p></li>
+          <li><span class="number" aria-hidden="true">04</span><h3>Prove it works</h3><p>Add tests, run the checks, and review the rendered experience.</p></li>
+        </ol>
+        <p class="branch-note">Do all four on your own exercise branch. Add the frontend alongside the
+          backend, then decide whether to merge your finished work.</p>
+      </section>
+    </main>
+    <footer>
+      <span>RECON STUDIO / WORKSHOP EDITION</span>
+      <span>Synthetic data. Static showcase. No production payments.</span>
+    </footer>
+  </body>
+</html>

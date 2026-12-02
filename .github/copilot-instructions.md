@@ -12,6 +12,11 @@
   backend's `/api/` contract. Keep bearer tokens in memory only (never in
   storage, URLs, or logs), surface API errors explicitly, and keep the UI
   keyboard-accessible.
+- Keep workshop setup, walkthrough, and validation commands in the root
+  [README.md](../README.md); do not add a separate frontend README.
+- GitHub Pages publishes only `docs/`, an explicitly static screenshot showcase.
+  Keep it distinct from the interactive local app; never simulate API success
+  or put credentials or non-workshop data in the published files.
 - The fixed bearer tokens are for the workshop only, not production
   authentication. Never log tokens or authorization headers, and preserve
   merchant isolation.
@@ -23,3 +28,6 @@
   `./mvnw spring-boot:run`; see [README.md](../README.md) for Java and Maven
   setup.
 - The Maven Wrapper may need network access to download Maven and dependencies.
+- For frontend changes, run `npm run check` from `frontend/` with the backend
+  on port 18080 and the frontend on port 5174. Recapture the showcase screenshot
+  when the visible solution changes.
