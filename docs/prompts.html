@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Copy the four Copilot slash commands for the reconciliation frontend workshop.">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+    <title>Workshop prompts | Recon Studio</title>
+    <link rel="stylesheet" href="showcase.css">
+    <link rel="stylesheet" href="prompts.css">
+    <script src="prompts.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Recon Studio showcase home">recon<span>.</span> <small>STUDIO</small></a>
+      <span class="edition">FRONTEND WORKSHOP</span>
+    </header>
+    <main id="main">
+      <section class="intro">
+        <p class="eyebrow">YOUR TURN</p>
+        <h1>Four exercises. <em>One branch.</em></h1>
+        <p class="lead">Copy each command into Copilot Agent chat and select the prepared prompt.
+          Complete the exercises in order on the same branch.</p>
+        <p><a href="https://gist.github.com/srvchawla/708f4b2a0dc4f9c57e458b760bae1a24">Back to the workshop checklist</a></p>
+      </section>
+      <ol class="prompt-list">
+        <li>
+          <div class="prompt-header"><h2>1. Design</h2><button type="button" aria-label="Copy exercise 1 command">Copy</button></div>
+          <code>/exercise-1-design</code>
+          <p>Build the sign-in form and dashboard shell.</p>
+        </li>
+        <li>
+          <div class="prompt-header"><h2>2. Build</h2><button type="button" aria-label="Copy exercise 2 command">Copy</button></div>
+          <code>/exercise-2-build</code>
+          <p>Connect the API. Run batch-a as A: 5 total, 1 matched, 4 need attention; PAY-102 shows $75 vs $70.</p>
+        </li>
+        <li>
+          <div class="prompt-header"><h2>3. Harden</h2><button type="button" aria-label="Copy exercise 3 command">Copy</button></div>
+          <code>/exercise-3-harden</code>
+          <p>Test wrong token (401), duplicates (422), A's run link as B (404), keyboard use, and mobile.</p>
+        </li>
+        <li>
+          <div class="prompt-header"><h2>4. Verify</h2><button type="button" aria-label="Copy exercise 4 command">Copy</button></div>
+          <code>/exercise-4-verify</code>
+          <p>Add focused tests and run permitted checks. Test tools are already configured; no installs during this prompt.</p>
+        </li>
+      </ol>
+      <p class="copy-status" role="status" aria-live="polite"></p>
+      <noscript><p>JavaScript is required for the copy buttons. Select a command and copy it manually.</p></noscript>
+      <p class="access-note">If slash commands are not listed, open the prompt files in
+        <a href="https://github.com/srvchawla/recon-workshop/tree/workshop/frontend-start/.github/prompts">.github/prompts/</a>
+        and use <strong>Run Prompt</strong> in VS Code.</p>
+    </main>
+    <footer><span>RECON STUDIO / WORKSHOP EDITION</span></footer>
+  </body>
+</html>
