@@ -1,98 +1,118 @@
-# Reconciliation workshop
+# Build a reconciliation frontend
 
-This Java 17 Spring Boot demo reconciles seeded merchant and provider payment records.
-The Maven Wrapper downloads Maven and dependencies on first use.
+**Four exercises. One branch.**
+[Preview the solution](https://srvchawla.github.io/recon-workshop/) (screenshot).
 
-## Run
+## Prerequisites
 
-Ensure Java 17 is selected for both Java and Maven, then run the tests and start the server:
+- VS Code with GitHub Copilot Agent mode, Git, Java 17, and Node.js/npm.
+  Node **26.13.1** was used to verify this starter.
+- Internet access for Maven, npm, and Playwright's browser download.
+- Basic HTML/CSS and JavaScript/TypeScript familiarity. No database or Docker.
+
+## Start here
+
+Fork this repository first if you want your own remote for pushing.
+When forking, uncheck **Copy the main branch only** to include the starter branch.
+Replace the clone URL with your fork's URL if you forked:
+
+```sh
+git clone --branch workshop/frontend-start --single-branch https://github.com/srvchawla/recon-workshop.git
+cd recon-workshop
+```
+
+Open this folder in VS Code. Stay on this branch for all four exercises.
+The scaffold, design skill, instructions, and test tools are already configured.
+**Do not run `npm create vite` or copy the solution code.**
+
+### Terminal 1: backend
 
 ```sh
 java -version
 ./mvnw -version
 ./mvnw test
-./mvnw spring-boot:run
+./mvnw spring-boot:run '-Dspring-boot.run.arguments=--server.port=18080 --server.address=127.0.0.1'
 ```
 
-The server listens on `http://localhost:8080`. If Maven selects a different JDK, set
-`JAVA_HOME` to your Java 17 installation and add `$JAVA_HOME/bin` to `PATH`. If a
-local Maven startup configuration overrides `JAVA_HOME`, use
-`MAVEN_SKIP_RC=true ./mvnw -version` and prefix the test and startup commands
-with `MAVEN_SKIP_RC=true` as well.
+Java and Maven must both report **Java 17**. Select your Java 17 installation with
+`JAVA_HOME` and add `$JAVA_HOME/bin` to `PATH` if needed. If local Maven startup
+configuration overrides it, prefix Maven commands with `MAVEN_SKIP_RC=true`.
+On Windows use `mvnw.cmd`. Reuse your own existing workshop server if already
+running on 18080; do not stop an unrelated process.
 
-If port 8080 is occupied, leave the existing process alone and start on another port:
+### Terminal 2: frontend
 
 ```sh
-./mvnw spring-boot:run -Dspring-boot.run.arguments=--server.port=18080
+cd frontend
+npm ci
+npx playwright install chromium
+npm run dev
 ```
 
-In that case, replace `8080` with `18080` in the requests below. Stop the server
-with Ctrl+C in its startup terminal when finished.
+Open **http://127.0.0.1:5175**. Leave both terminals running. Install dependencies
+and Chromium before the exercises, not during the test prompt. No separate
+frontend README is needed.
 
-## Demo requests
+## Exercises
 
-The public, workshop-only bearer tokens map to separate merchants:
-`workshop-token-a` for merchant A and `workshop-token-b` for merchant B.
-They are not production authentication.
+In Copilot Chat, choose **Agent** (Fusion Standard is sufficient to start), type
+`/`, and select each prompt in order. If a prompt is not listed, use Chat's
+**Configure Chat > Prompt Files** menu to open/run it. The files are in the root
+[.github/prompts/](.github/prompts/).
 
-In another terminal, list each merchant's batches:
+| Done | Prompt | Check before continuing |
+| --- | --- | --- |
+| [ ] | [/exercise-1-design](.github/prompts/exercise-1-design.prompt.md) | Sign-in form and responsive shell; no invented results |
+| [ ] | [/exercise-2-build](.github/prompts/exercise-2-build.prompt.md) | A runs `batch-a`: **5 total, 1 matched, 4 need attention**; expand PAY-102: **$75 vs $70**; filter to four discrepancies |
+| [ ] | [/exercise-3-harden](.github/prompts/exercise-3-harden.prompt.md) | Wrong token: 401; duplicates: 422/no run; A's link as B: 404/no A data; keyboard and mobile work |
+| [ ] | [/exercise-4-verify](.github/prompts/exercise-4-verify.prompt.md) | Focused tests added and permitted checks pass |
+
+Save A's run URL before signing out to try it as B. Reloading clears the token.
+For a network-failure check, go offline in DevTools after a successful run and
+submit again: expect an uncertain-outcome warning, no old results, no retries.
+Return online afterwards.
+
+## Checks and permissions
+
+From `frontend/`, with both servers running:
 
 ```sh
-curl -sS -H 'Authorization: Bearer workshop-token-a' http://localhost:8080/api/batches
-curl -sS -H 'Authorization: Bearer workshop-token-b' http://localhost:8080/api/batches
+npm run check
 ```
 
-Both return `200 OK`. Merchant A receives:
+This runs lint, types, unit tests, browser tests, and build. The starter has
+**no unit tests yet**: `test:unit` explicitly allows that until Exercise 4.
+Its browser smoke test checks only the initial screen's accessibility/mobile
+layout; a green starter check does not verify the unfinished reconciliation UI.
 
-```json
-[{"id":"batch-a","merchantRecordCount":4,"providerRecordCount":4},{"id":"batch-duplicates","merchantRecordCount":2,"providerRecordCount":2}]
-```
+Browser flows added in Exercise 4 create disposable runs in the **local** backend.
+Approve only actions you intend to allow. A denied POST means those tests remain
+unverified: do not retry via another tool or the full check script. Run independent
+permitted checks, report blockers once, and stop. Never claim skipped checks pass.
+For an install/network failure, resolve access with your workshop host rather
+than changing registries to work around a denial.
 
-Merchant B receives:
+## Finish
 
-```json
-[{"id":"batch-b","merchantRecordCount":1,"providerRecordCount":1}]
-```
+- Review your changes; the prompts do not commit, push, or switch branches.
+- Optionally commit/push to your fork and merge into **your fork's `main`**.
+  Keep the backend alongside the frontend. A single-branch clone may need to
+  fetch `main` first; a pull request in your fork is the simplest option.
+- Use the [solution branch](https://github.com/srvchawla/recon-workshop/tree/workshop/frontend-solution)
+  as your answer key. No per-exercise branches are needed.
 
-Create a run for merchant A:
+## API and demo limits
 
-```sh
-curl -i -X POST http://localhost:8080/api/reconciliation-runs \
-  -H 'Authorization: Bearer workshop-token-a' -H 'Content-Type: application/json' \
-  -d '{"batchId":"batch-a"}'
-```
+See [API.md](API.md) for the complete contract. The public demo tokens are
+`workshop-token-a` and `workshop-token-b`, not production credentials.
+All `/api/` requests require a token; an unauthenticated 401 is expected.
+Keep tokens in memory only, never storage, URLs, or logs.
 
-Expect `201 Created`, a `Location` header, and a run with a generated `id` and
-summary `{"total":5,"matched":1,"amountMismatch":1,"currencyMismatch":1,"missingProvider":1,"missingMerchant":1}`.
-The five results are `MATCHED`, `AMOUNT_MISMATCH`, `MISSING_PROVIDER`,
-`CURRENCY_MISMATCH`, and `MISSING_MERCHANT`, in that order.
+The API is on **18080**; the exercise frontend is on **5175** and proxies `/api`
+to it. The separate local solution uses **5174**. GitHub Pages is a screenshot,
+not a hosted Java API or interactive app.
 
-Replace `<run-id>` with the returned `id`:
-
-```sh
-curl -i -H 'Authorization: Bearer workshop-token-a' 'http://localhost:8080/api/reconciliation-runs/<run-id>'
-```
-
-Expect `200 OK` and the same run object. Using merchant B's token for this run
-returns `404`; missing or invalid tokens return `401`. See the [API contract](API.md)
-for request validation, error responses, and the complete result shape.
-
-## Demo limitations
-
-All records and runs are held in memory: restarting the application resets the
-seeded batches and deletes every run. There is no database or external payment
-provider integration.
-Runs have no expiration or deletion endpoint, so repeated requests grow memory
-usage until restart. Each application instance has independent state. Processing
-is synchronous, with no background queue, and input is limited to the seeded
-batches; there is no upload endpoint. A frontend may be added in `frontend/` during the
-frontend workshop.
-
-## Verification
-
-The backend was checked with Java 17 using `MAVEN_SKIP_RC=true ./mvnw -B clean test`:
-8 tests passed, with no failures, errors, or skipped tests. Live requests against
-a separate server on port 18080 verified both batch lists, run creation (including
-the `Location` header, summary, and ordered statuses), identical owner retrieval,
-cross-merchant `404`, and missing-token `401`. The temporary server was stopped
-after verification. This is demo validation, not a production-readiness assessment.
+The backend is synchronous, limited to seeded batches, and stores runs in memory.
+Restarting clears runs; old links return 404. There is no upload, persistence,
+expiration, database, external payment integration, or production authentication.
+Repeated requests grow memory usage until restart.

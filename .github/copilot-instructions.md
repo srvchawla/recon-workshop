@@ -23,3 +23,11 @@
   `./mvnw spring-boot:run`; see [README.md](../README.md) for Java and Maven
   setup.
 - The Maven Wrapper may need network access to download Maven and dependencies.
+- Frontend setup and all four exercises are in the root README. Keep one README.
+- Exercise prompts live in `.github/prompts/`. Do not commit, push, switch branches,
+  or edit the backend while executing them.
+- Testing dependencies and configurations are prepared in `frontend/`; reuse them.
+  Run `npm run check` there with the frontend on port 5175 and API on port 18080.
+- Respect permission denials; do not retry through alternate commands, tools,
+  registries, or scripts. Run independent permitted checks, report blockers once,
+  and finish. Never report skipped checks as passed.
