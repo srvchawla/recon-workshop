@@ -6,8 +6,12 @@
   merchant for `/api/`; `DemoBatches` holds validated in-memory fixtures;
   `ReconciliationRuns` computes and stores merchant-owned runs; `ApiController`
   and `ApiExceptionHandler` implement the HTTP API.
-- Keep the workshop self-contained: no database, Docker, external runtime APIs,
-  or frontend. In-memory state resets on restart.
+- Keep the workshop self-contained: no database, Docker, or external runtime
+  APIs. In-memory state resets on restart.
+- A React + TypeScript frontend may live in `frontend/` and must call only this
+  backend's `/api/` contract. Keep bearer tokens in memory only (never in
+  storage, URLs, or logs), surface API errors explicitly, and keep the UI
+  keyboard-accessible.
 - The fixed bearer tokens are for the workshop only, not production
   authentication. Never log tokens or authorization headers, and preserve
   merchant isolation.
